@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cfkutm4nq715o"]
+
+[ext_resource type="Script" uid="uid://dp6xyy17li5bq" path="res://Scenes/main_menu.gd" id="1_853f1"]
+[ext_resource type="Texture2D" uid="uid://dhyb6qf2ulnfv" path="res://Sprite/Player/PlayerV2.png" id="1_tt5f1"]
+[ext_resource type="FontFile" uid="uid://dqifyu3oetwqx" path="res://Assets/Bitcount_Grid_Double/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_8saeu"]
+
+[node name="MainMenu" type="Control" unique_id=1859497322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_853f1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1678914259]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tt5f1")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2070896679]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 500.0
+offset_right = 969.0
+offset_bottom = 696.0
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=193917372]
+z_index = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8saeu")
+theme_override_font_sizes/font_size = 40
+text = "Start
+"
+flat = true
+
+[node name="ResetButton" type="Button" parent="VBoxContainer" unique_id=215049408]
+z_index = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8saeu")
+theme_override_font_sizes/font_size = 40
+text = "Reset
+"
+flat = true
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]

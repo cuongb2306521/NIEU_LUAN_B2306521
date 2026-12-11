@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://b1n2peaxos30s"]
+
+[ext_resource type="Texture2D" uid="uid://prvg5e87e2dm" path="res://Sprite/Enemies/slime-sheet.png" id="1_12bpq"]
+[ext_resource type="Texture2D" uid="uid://d0nm5wmm6puje" path="res://Sprite/Enemies/Ghost-sheetV2.png" id="1_ygfai"]
+[ext_resource type="Script" uid="uid://dk5wboat45cj5" path="res://Scripts/Death_Animation.gd" id="2_ngsh7"]
+[ext_resource type="Texture2D" uid="uid://buvni6dit6qlb" path="res://Sprite/Enemies/Sludge_boss-sheet.png" id="3_xxfex"]
+[ext_resource type="AudioStream" uid="uid://crjr5s8fb4k0x" path="res://Sprite/Sounds/explosion.wav" id="4_j3on0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3on0"]
+atlas = ExtResource("1_ygfai")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxfex"]
+atlas = ExtResource("1_ygfai")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fwgi"]
+atlas = ExtResource("1_ygfai")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngsh7"]
+atlas = ExtResource("1_12bpq")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4o34"]
+atlas = ExtResource("1_12bpq")
+region = Rect2(3072, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y26kt"]
+atlas = ExtResource("1_12bpq")
+region = Rect2(3584, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm3uy"]
+atlas = ExtResource("3_xxfex")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ayvx"]
+atlas = ExtResource("3_xxfex")
+region = Rect2(3072, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h866s"]
+atlas = ExtResource("3_xxfex")
+region = Rect2(3584, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01p11"]
+atlas = ExtResource("3_xxfex")
+region = Rect2(4096, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ygfai"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3on0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxfex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fwgi")
+}],
+"loop": false,
+"name": &"ghost_death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngsh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4o34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y26kt")
+}],
+"loop": false,
+"name": &"slime_death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nm3uy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ayvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h866s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01p11")
+}],
+"loop": true,
+"name": &"sludge_death",
+"speed": 2.0
+}]
+
+[node name="Death_Animation" type="AnimatedSprite2D" unique_id=1688166655]
+sprite_frames = SubResource("SpriteFrames_ygfai")
+animation = &"sludge_death"
+frame_progress = 0.64706564
+script = ExtResource("2_ngsh7")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1446065150]
+stream = ExtResource("4_j3on0")
+max_distance = 4096.0

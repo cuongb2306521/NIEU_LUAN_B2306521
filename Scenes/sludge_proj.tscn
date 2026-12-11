@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cmbkkvdky8cqc"]
+
+[ext_resource type="Script" uid="uid://dnalphm1oqofu" path="res://Sludge_proj.gd" id="1_xoff6"]
+[ext_resource type="Texture2D" uid="uid://bmfqqlcq82afq" path="res://Sprite/Effects/Sludge-sheet.png" id="2_jq5nu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5vx5"]
+atlas = ExtResource("2_jq5nu")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ff0ay"]
+atlas = ExtResource("2_jq5nu")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bequx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5vx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ff0ay")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Sludge_proj" type="Node2D" unique_id=896771306]
+script = ExtResource("1_xoff6")
+damage = 10
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=683817301]
+sprite_frames = SubResource("SpriteFrames_bequx")
+frame_progress = 0.6675623

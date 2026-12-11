@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://obbpso3jmea1"]
+
+[ext_resource type="Script" uid="uid://x4772wsouciq" path="res://Scripts/girl.gd" id="1_nm7kf"]
+[ext_resource type="Resource" uid="uid://citxn1r34ajlb" path="res://Resource/ren_blank.tres" id="2_4qwai"]
+[ext_resource type="Texture2D" uid="uid://d0si1id3p33in" path="res://Sprite/Characters/Ren-Normal.png" id="2_nrubl"]
+[ext_resource type="Texture2D" uid="uid://c87qnfokbv0mv" path="res://Sprite/Characters/Ren-Walk.png" id="3_4qwai"]
+[ext_resource type="Script" uid="uid://gi5k7w7s4jso" path="res://Scripts/Health.gd" id="4_ism6a"]
+[ext_resource type="Texture2D" uid="uid://w7n1qcr1kdph" path="res://Sprite/Healthbar/Health_bar_under.png" id="5_l1l7g"]
+[ext_resource type="Texture2D" uid="uid://b6rgifmsj4klo" path="res://Sprite/Healthbar/Health_bar_over3.png" id="6_nuuv2"]
+[ext_resource type="Script" uid="uid://cr5wg28iknojd" path="res://Scripts/Health_bar.gd" id="7_rd88y"]
+[ext_resource type="Texture2D" uid="uid://buekm3ksv5s02" path="res://Sprite/Healthbar/Health_bar_over.png" id="8_hwm1j"]
+[ext_resource type="AudioStream" uid="uid://dxdus2qf5ohnn" path="res://Sprite/Sounds/Hurt.wav" id="9_uy85c"]
+[ext_resource type="Texture2D" uid="uid://dbccv8ut5blbm" path="res://Sprite/Effects/Shadow.png" id="10_6gtol"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ism6a"]
+atlas = ExtResource("2_nrubl")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1l7g"]
+atlas = ExtResource("2_nrubl")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuuv2"]
+atlas = ExtResource("3_4qwai")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rd88y"]
+atlas = ExtResource("3_4qwai")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cx6fa"]
+animations = [{
+"frames": [],
+"loop": false,
+"name": &"attack",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ism6a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1l7g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nuuv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rd88y")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvgrm"]
+radius = 148.69095
+
+[node name="Ren" type="CharacterBody2D" unique_id=1108765383 groups=["Boss"]]
+script = ExtResource("1_nm7kf")
+profile = ExtResource("2_4qwai")
+max_blocked_retries = 10
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=573266990]
+z_index = 1
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_cx6fa")
+animation = &"walk"
+autoplay = "idle"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2041501486]
+target_position = Vector2(0, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033023878]
+position = Vector2(7, 17)
+shape = SubResource("CircleShape2D_xvgrm")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=539501317]
+script = ExtResource("4_ism6a")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1526726661]
+z_index = 10
+offset_left = -189.0
+offset_top = -373.0
+offset_right = 172.0
+offset_bottom = -305.0
+value = 100.0
+rounded = true
+nine_patch_stretch = true
+texture_under = ExtResource("5_l1l7g")
+texture_progress = ExtResource("6_nuuv2")
+script = ExtResource("7_rd88y")
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureProgressBar" unique_id=1032059321]
+z_index = 10
+position = Vector2(179.22574, 61.415665)
+scale = Vector2(0.34429494, 0.55171037)
+texture = ExtResource("8_hwm1j")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=147257769]
+stream = ExtResource("9_uy85c")
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=854732156]
+offset_left = -249.0
+offset_top = -232.0
+offset_right = 263.0
+offset_bottom = 280.0
+tooltip_text = "A former Adventurer who met their end at the hand of the Slime. 
+
+Possessed by the Ghost, they roam the halls as Sludge."
+texture = ExtResource("10_6gtol")
+
+[connection signal="health_changed" from="HealthComponent" to="TextureProgressBar" method="_on_health_changed"]

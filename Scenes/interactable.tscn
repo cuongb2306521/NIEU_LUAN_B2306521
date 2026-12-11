@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c3ouoh11jksuq"]
+
+[ext_resource type="Script" uid="uid://bl7rn3m8ifc5k" path="res://Scripts/Interactable.gd" id="1_8s6bd"]
+[ext_resource type="Texture2D" uid="uid://qy7wr7snrqd1" path="res://Sprite/Effects/Interact.png" id="2_pmsje"]
+[ext_resource type="Texture2D" uid="uid://dbccv8ut5blbm" path="res://Sprite/Effects/Shadow.png" id="3_73reo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmsje"]
+radius = 114.35471
+
+[node name="Interactable" type="Area2D" unique_id=180504657]
+script = ExtResource("1_8s6bd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1991717240]
+position = Vector2(-1, -1)
+shape = SubResource("CircleShape2D_pmsje")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=104103743]
+position = Vector2(-2.9999962, -418)
+scale = Vector2(0.76620364, 0.74999994)
+texture = ExtResource("2_pmsje")
+
+[node name="Sprite2D2" type="TextureRect" parent="." unique_id=1889651568]
+offset_left = -231.0
+offset_top = -357.0
+offset_right = 281.0
+offset_bottom = 155.0
+scale = Vector2(0.9316406, 1)
+tooltip_text = "Interact?"
+texture = ExtResource("3_73reo")

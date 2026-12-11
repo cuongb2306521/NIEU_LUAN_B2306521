@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://qj5u2y1ygb2e"]
+
+[ext_resource type="Script" uid="uid://dmtq0xdn644kk" path="res://dialogue_controller.gd" id="1_kb13q"]
+[ext_resource type="PackedScene" uid="uid://cqhhcukmsh721" path="res://Scenes/loading.tscn" id="2_euumf"]
+[ext_resource type="Texture2D" uid="uid://ig24w8wo187c" path="res://Sprite/Items/Item_frame.png" id="3_yjbs7"]
+[ext_resource type="Texture2D" uid="uid://cqk61qgxjptyq" path="res://Portrait/RinTalk-2.png" id="4_5as4a"]
+[ext_resource type="Texture2D" uid="uid://b5vr4ho5201pe" path="res://Portrait/RinTalk-0.png" id="5_euumf"]
+[ext_resource type="Texture2D" uid="uid://cbipiqe02d76b" path="res://Portrait/RinTalk-1.png" id="6_b4i26"]
+[ext_resource type="Texture2D" uid="uid://cl5elw63b3xcr" path="res://Portrait/RenTalk1.png" id="7_b4i26"]
+[ext_resource type="Texture2D" uid="uid://w82qo6ipvu01" path="res://Portrait/Ren-Talk0.png" id="8_nkwli"]
+[ext_resource type="Texture2D" uid="uid://w7n1qcr1kdph" path="res://Sprite/Healthbar/Health_bar_under.png" id="12_uoaaf"]
+[ext_resource type="Texture2D" uid="uid://dc4oh7cn10l4v" path="res://Sprite/Effects/confident.png" id="14_ui7so"]
+[ext_resource type="Texture2D" uid="uid://bw14jvspl47gq" path="res://Sprite/Effects/exasperated.png" id="15_tlrau"]
+[ext_resource type="Texture2D" uid="uid://hu3pgcffa0n1" path="res://Sprite/Effects/Flustered.png" id="16_ikhh3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23lcl"]
+bg_color = Color(0.1384993, 0.1384993, 0.1384993, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osb8g"]
+atlas = ExtResource("5_euumf")
+region = Rect2(0, 0, 2048, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23lcl"]
+atlas = ExtResource("6_b4i26")
+region = Rect2(0, 0, 2048, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkwli"]
+atlas = ExtResource("4_5as4a")
+region = Rect2(0, 0, 2048, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awnyi"]
+atlas = ExtResource("8_nkwli")
+region = Rect2(0, 0, 2048, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcgux"]
+atlas = ExtResource("7_b4i26")
+region = Rect2(0, 0, 2048, 2560)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uoaaf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osb8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23lcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkwli")
+}],
+"loop": true,
+"name": &"Iris",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awnyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcgux")
+}],
+"loop": true,
+"name": &"Ren",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8wk8"]
+atlas = ExtResource("14_ui7so")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n241j"]
+atlas = ExtResource("15_tlrau")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgu7l"]
+atlas = ExtResource("16_ikhh3")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5g2ar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8wk8")
+}],
+"loop": true,
+"name": &"confident",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n241j")
+}],
+"loop": true,
+"name": &"exasperated",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgu7l")
+}],
+"loop": false,
+"name": &"flustered",
+"speed": 1.0
+}]
+
+[sub_resource type="Theme" id="Theme_uoaaf"]
+
+[node name="DialogueController" type="Node" unique_id=1764361833]
+script = ExtResource("1_kb13q")
+loading_scene = ExtResource("2_euumf")
+
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1451748432]
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogueUI" unique_id=2067550374]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -320.0
+offset_right = 1155.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_23lcl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueUI/PanelContainer" unique_id=1506778247]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Portrait" type="TextureRect" parent="DialogueUI/PanelContainer/HBoxContainer" unique_id=1130955052]
+custom_minimum_size = Vector2(256, 320)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DialogueUI/PanelContainer/HBoxContainer/Portrait" unique_id=276328435]
+layout_mode = 0
+offset_right = 2579.9998
+offset_bottom = 3310.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_yjbs7")
+
+[node name="TalkSprite" type="AnimatedSprite2D" parent="DialogueUI/PanelContainer/HBoxContainer/Portrait" unique_id=1895818702]
+position = Vector2(128, 160)
+scale = Vector2(0.125, 0.125)
+sprite_frames = SubResource("SpriteFrames_uoaaf")
+animation = &"Ren"
+frame_progress = 0.52100754
+
+[node name="TextureRect2" type="TextureRect" parent="DialogueUI/PanelContainer/HBoxContainer/Portrait" unique_id=449272426]
+z_index = -1
+layout_mode = 0
+offset_right = 248.0
+offset_bottom = 322.0
+texture = ExtResource("12_uoaaf")
+expand_mode = 1
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="DialogueUI/PanelContainer/HBoxContainer/Portrait" unique_id=1782144231]
+position = Vector2(189, 85)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_5g2ar")
+animation = &"confident"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueUI/PanelContainer/HBoxContainer" unique_id=1283377123]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_uoaaf")
+
+[node name="NameLabel" type="Label" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer" unique_id=445785693]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="SendButton" type="Button" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1296608469]
+layout_mode = 2
+text = "Press either [Enter] or [Esc]."
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1599011137]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+bbcode_enabled = true
+
+[node name="PlayerInput" type="LineEdit" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1452705923]
+layout_mode = 2
+alignment = 1
+
+[node name="ChoiceBox" type="HBoxContainer" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer" unique_id=366523283]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="YesButton" type="Button" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer/ChoiceBox" unique_id=928968928]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="DialogueUI/PanelContainer/HBoxContainer/VBoxContainer/ChoiceBox" unique_id=214578048]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "No"
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1069085262]

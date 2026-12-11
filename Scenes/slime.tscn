@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dtgfr7ksj20o8"]
+
+[ext_resource type="Script" uid="uid://c4qhlwsvhbxxh" path="res://Scripts/slime.gd" id="1_swwnm"]
+[ext_resource type="Texture2D" uid="uid://prvg5e87e2dm" path="res://Sprite/Enemies/slime-sheet.png" id="2_e388w"]
+[ext_resource type="PackedScene" uid="uid://b1n2peaxos30s" path="res://Scenes/death_animation.tscn" id="2_y26kt"]
+[ext_resource type="Texture2D" uid="uid://dalf662p1blq5" path="res://Assets/Players/slime-proto-Sheet.png" id="3_aiwxb"]
+[ext_resource type="AudioStream" uid="uid://dxdus2qf5ohnn" path="res://Sprite/Sounds/Hurt.wav" id="3_c7ij5"]
+[ext_resource type="Script" uid="uid://gi5k7w7s4jso" path="res://Scripts/Health.gd" id="3_paq7w"]
+[ext_resource type="Texture2D" uid="uid://w7n1qcr1kdph" path="res://Sprite/Healthbar/Health_bar_under.png" id="4_vblni"]
+[ext_resource type="Texture2D" uid="uid://b6rgifmsj4klo" path="res://Sprite/Healthbar/Health_bar_over3.png" id="5_vblni"]
+[ext_resource type="Script" uid="uid://cr5wg28iknojd" path="res://Scripts/Health_bar.gd" id="6_e388w"]
+[ext_resource type="Texture2D" uid="uid://buekm3ksv5s02" path="res://Sprite/Healthbar/Health_bar_over.png" id="7_vblni"]
+[ext_resource type="Texture2D" uid="uid://dbccv8ut5blbm" path="res://Sprite/Effects/Shadow.png" id="11_c7ij5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swwnm"]
+atlas = ExtResource("3_aiwxb")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4si1"]
+atlas = ExtResource("3_aiwxb")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7ij5"]
+atlas = ExtResource("2_e388w")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psnrq"]
+atlas = ExtResource("2_e388w")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh8cv"]
+atlas = ExtResource("2_e388w")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_555id"]
+atlas = ExtResource("2_e388w")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq7bh"]
+atlas = ExtResource("2_e388w")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5gljc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swwnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4si1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7ij5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psnrq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh8cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_555id")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xq7bh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_swwnm"]
+radius = 148.69095
+
+[node name="Slime" type="CharacterBody2D" unique_id=1966330003]
+z_index = 1
+script = ExtResource("1_swwnm")
+attack_damage = 2
+max_health = 10
+death_ani = ExtResource("2_y26kt")
+
+[node name="AnimatableSprite2D" type="AnimatedSprite2D" parent="." unique_id=219776730]
+z_index = 3
+sprite_frames = SubResource("SpriteFrames_5gljc")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1869355363]
+target_position = Vector2(0, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580835988]
+position = Vector2(7, 17)
+shape = SubResource("CircleShape2D_swwnm")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=608098220]
+script = ExtResource("3_paq7w")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=573442362 node_paths=PackedStringArray("health_component")]
+z_index = 10
+offset_left = -192.0
+offset_top = -240.0
+offset_right = 169.0
+offset_bottom = -172.0
+value = 100.0
+rounded = true
+nine_patch_stretch = true
+texture_under = ExtResource("4_vblni")
+texture_progress = ExtResource("5_vblni")
+script = ExtResource("6_e388w")
+health_component = NodePath("../HealthComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureProgressBar" unique_id=32981243]
+z_index = 10
+position = Vector2(179.22574, 61.415665)
+scale = Vector2(0.34429494, 0.55171037)
+texture = ExtResource("7_vblni")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1413941499]
+stream = ExtResource("3_c7ij5")
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1879400841]
+offset_left = -251.0
+offset_top = -270.0
+offset_right = 261.0
+offset_bottom = 242.0
+tooltip_text = "A slime, in another world!"
+texture = ExtResource("11_c7ij5")
+
+[connection signal="died" from="HealthComponent" to="TextureProgressBar" method="_on_health_component_died"]
+[connection signal="health_changed" from="HealthComponent" to="TextureProgressBar" method="_on_health_component_health_changed"]

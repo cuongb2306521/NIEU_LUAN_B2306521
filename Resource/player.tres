@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3 uid="uid://cbx3cnqtqniuj"]
+
+[ext_resource type="Texture2D" uid="uid://crtwi0yemkxfn" path="res://Sprite/Player/Player_HD.png" id="1_bres7"]
+[ext_resource type="Script" uid="uid://fe4xgwt80amk" path="res://Scripts/character_profile.gd" id="1_efjrx"]
+
+[resource]
+script = ExtResource("1_efjrx")
+character_id = "evangal"
+display_name = "evangal"
+talk_animation = "evangal_talk"
+portraits = {
+"confident": ExtResource("1_bres7"),
+"exasperated": null,
+"flustered": null,
+"serious": null
+}
+metadata/_custom_type_script = "uid://fe4xgwt80amk"

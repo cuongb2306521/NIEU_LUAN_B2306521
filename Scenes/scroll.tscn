@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dnagn7ks3i8r0"]
+
+[ext_resource type="Script" uid="uid://dek13ch4g5nx" path="res://Scripts/scroll.gd" id="1_wx0dm"]
+[ext_resource type="Texture2D" uid="uid://dwkh67ywbvghw" path="res://Sprite/Healthbar/Scroll.png" id="2_pd2jm"]
+
+[node name="Scroll" type="CanvasLayer" unique_id=470995307]
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
+script = ExtResource("1_wx0dm")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1648046035]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -458.80005
+offset_bottom = 54.899963
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pd2jm")
+expand_mode = 2
+
+[node name="Close_button" type="Button" parent="." unique_id=1486951355]
+offset_left = 518.8
+offset_top = 576.5
+offset_right = 619.1
+offset_bottom = 655.3
+text = "Close"

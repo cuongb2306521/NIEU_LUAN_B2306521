@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cqhhcukmsh721"]
+
+[ext_resource type="Texture2D" uid="uid://b72satsn637n5" path="res://Sprite/Effects/Loading Arrow.png" id="1_fim2r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k66n3"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(0, 0, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31xe0"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(102, 0, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrc7h"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(204, 0, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tbtc"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(0, 98, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlcsm"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(102, 98, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw0b6"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(204, 98, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hl3gf"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(0, 196, 102, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lxvg"]
+atlas = ExtResource("1_fim2r")
+region = Rect2(102, 196, 102, 98)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mml6u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k66n3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31xe0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrc7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tbtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlcsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw0b6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hl3gf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lxvg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Loading" type="CanvasLayer" unique_id=1598947769]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=953830095]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1661849814]
+position = Vector2(1057, 562)
+sprite_frames = SubResource("SpriteFrames_mml6u")
+autoplay = "default"
+frame_progress = 0.99371195

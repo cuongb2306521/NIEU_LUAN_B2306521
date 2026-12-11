@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cdo2preg8mg2"]
+
+[ext_resource type="Texture2D" uid="uid://p5vj0d0tjsum" path="res://Sprite/Effects/Hits.png" id="1_3qist"]
+[ext_resource type="Script" uid="uid://c1f1dac7uoo0y" path="res://Scripts/effects.gd" id="2_3l8e6"]
+[ext_resource type="Texture2D" uid="uid://b4yhhmbymdydw" path="res://Sprite/Effects/Burn.png" id="2_yfkc4"]
+[ext_resource type="Texture2D" uid="uid://dqe27md2bvkx1" path="res://Sprite/Effects/Mark.png" id="3_5ks0s"]
+[ext_resource type="AudioStream" uid="uid://dxdus2qf5ohnn" path="res://Sprite/Sounds/Hurt.wav" id="3_7e8pj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l8e6"]
+atlas = ExtResource("1_3qist")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ks0s"]
+atlas = ExtResource("2_yfkc4")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k7la"]
+atlas = ExtResource("3_5ks0s")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7e8pj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l8e6")
+}],
+"loop": true,
+"name": &"blunt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ks0s")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k7la")
+}],
+"loop": true,
+"name": &"mark",
+"speed": 5.0
+}]
+
+[node name="Effects" type="AnimatedSprite2D" unique_id=694352893]
+z_index = 11
+sprite_frames = SubResource("SpriteFrames_7e8pj")
+animation = &"mark"
+script = ExtResource("2_3l8e6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1653134160]
+stream = ExtResource("3_7e8pj")

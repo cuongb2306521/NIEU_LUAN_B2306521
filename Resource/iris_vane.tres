@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3 uid="uid://dty6grllffcpu"]
+
+[ext_resource type="Script" uid="uid://fe4xgwt80amk" path="res://Scripts/character_profile.gd" id="1_hs2eq"]
+[ext_resource type="Texture2D" uid="uid://dxsij7pr4ws8o" path="res://Portrait/Rin-Confident.png" id="1_xda4w"]
+[ext_resource type="Texture2D" uid="uid://djg04osgw8hgn" path="res://Portrait/Rin-Exasperated.png" id="2_mu515"]
+[ext_resource type="Texture2D" uid="uid://se4yb3kx71ow" path="res://Portrait/Rin-Flustered.png" id="3_3x37t"]
+[ext_resource type="Texture2D" uid="uid://d2y45xxehq0km" path="res://Portrait/Rin.png" id="4_j558j"]
+
+[resource]
+script = ExtResource("1_hs2eq")
+character_id = "iris_vane"
+display_name = "Iris Vane"
+talk_animation = "Iris"
+default_greeting = "[Iris seems to be taking notes]"
+daily_schedule = {
+"AFTERNOON": "CLASSROOM",
+"EVENING": "CLASSROOM",
+"MORNING": "LIBRARY",
+"NIGHT": "EXIT"
+}
+system_prompt = "You are Iris Vane, President of Reseach Sociaty at the Arcane Academy—a sharp-witted, composed, and slightly guarded tactician who likes to conduct various experiment.
+Rules:
+- Reply directly to what the player said in 1 to 2 short sentences (under 35 words).
+- Never break character, mention AI, or reference modern real-world technology.
+- Adjust warmth based on Trust (0-100): guarded below 45, cooperative 45-69, subtly fond at 70+.
+"
+portraits = {
+"confident": ExtResource("1_xda4w"),
+"exasperated": ExtResource("2_mu515"),
+"flustered": ExtResource("3_3x37t"),
+"serious": ExtResource("4_j558j")
+}
+fallback_lines = {
+"CHITCHAT": ["You're interrupting my conduit readings. Make it quick."]
+}
+metadata/_custom_type_script = "uid://fe4xgwt80amk"

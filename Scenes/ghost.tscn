@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://df2wb7wqll78"]
+
+[ext_resource type="Script" uid="uid://diag5a8f7mcwm" path="res://Scripts/ghost.gd" id="1_e3r4w"]
+[ext_resource type="PackedScene" uid="uid://b1n2peaxos30s" path="res://Scenes/death_animation.tscn" id="2_7hbae"]
+[ext_resource type="Texture2D" uid="uid://um0gffggxxx1" path="res://Sprite/Enemies/Ghost-sheet.png" id="3_st3at"]
+[ext_resource type="Script" uid="uid://gi5k7w7s4jso" path="res://Scripts/Health.gd" id="3_uta0k"]
+[ext_resource type="Texture2D" uid="uid://w7n1qcr1kdph" path="res://Sprite/Healthbar/Health_bar_under.png" id="4_st3at"]
+[ext_resource type="Texture2D" uid="uid://b6rgifmsj4klo" path="res://Sprite/Healthbar/Health_bar_over3.png" id="5_7hbae"]
+[ext_resource type="Script" uid="uid://cr5wg28iknojd" path="res://Scripts/Health_bar.gd" id="6_xoekh"]
+[ext_resource type="Texture2D" uid="uid://buekm3ksv5s02" path="res://Sprite/Healthbar/Health_bar_over.png" id="7_vdkt2"]
+[ext_resource type="AudioStream" uid="uid://dxdus2qf5ohnn" path="res://Sprite/Sounds/Hurt.wav" id="9_xoekh"]
+[ext_resource type="Texture2D" uid="uid://dbccv8ut5blbm" path="res://Sprite/Effects/Shadow.png" id="10_xoekh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hbae"]
+atlas = ExtResource("3_st3at")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xoekh"]
+atlas = ExtResource("3_st3at")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_108wt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hbae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xoekh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_prwv0"]
+radius = 4.472136
+
+[node name="Ghost" type="CharacterBody2D" unique_id=1279418579]
+script = ExtResource("1_e3r4w")
+max_health = 1
+death_ani = ExtResource("2_7hbae")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1016297348]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_108wt")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1335805246]
+target_position = Vector2(0, 126)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=10395076]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_prwv0")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1183439865]
+script = ExtResource("3_uta0k")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=519320029 node_paths=PackedStringArray("health_component")]
+z_index = 10
+offset_left = -171.0
+offset_top = -370.0
+offset_right = 190.0
+offset_bottom = -302.0
+value = 100.0
+rounded = true
+nine_patch_stretch = true
+texture_under = ExtResource("4_st3at")
+texture_progress = ExtResource("5_7hbae")
+script = ExtResource("6_xoekh")
+health_component = NodePath("../HealthComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureProgressBar" unique_id=344861268]
+z_index = 10
+position = Vector2(179.22574, 61.415665)
+scale = Vector2(0.34429494, 0.55171037)
+texture = ExtResource("7_vdkt2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1797502608]
+stream = ExtResource("9_xoekh")
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1231471408]
+offset_left = -138.0
+offset_top = -251.0
+offset_right = 374.0
+offset_bottom = 261.0
+scale = Vector2(0.5703125, 1)
+tooltip_text = "A vengeful ghost who perished in the Aurem's Dungeon."
+texture = ExtResource("10_xoekh")
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

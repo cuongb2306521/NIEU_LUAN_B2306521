@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2fblmu2lap4"]
+
+[ext_resource type="Script" uid="uid://dqbcgac8772sx" path="res://scene_transition.gd" id="1_crfs3"]
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=402636763]
+script = ExtResource("1_crfs3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1489863713]
+offset_right = 40.0
+offset_bottom = 40.0

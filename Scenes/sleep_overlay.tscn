@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dv70xm22weefq"]
+
+[ext_resource type="Script" uid="uid://2c7i1derrok8" path="res://Scenes/sleep_overlay.gd" id="1_ykrfw"]
+[ext_resource type="FontFile" uid="uid://dqifyu3oetwqx" path="res://Assets/Bitcount_Grid_Double/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_dx51s"]
+
+[node name="SleepOverlay" type="CanvasLayer" unique_id=172128204]
+script = ExtResource("1_ykrfw")
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=631501916]
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="FadeRect" unique_id=2117650854]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45399305
+anchor_top = 0.47376543
+anchor_right = 0.45399305
+anchor_bottom = 0.5024938
+offset_right = 108.0
+offset_bottom = 18.384003
+theme_override_fonts/font = ExtResource("2_dx51s")
+theme_override_font_sizes/font_size = 30
+text = "Filler"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

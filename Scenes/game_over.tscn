@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cb4g138l6vrdv"]
+
+[ext_resource type="Script" uid="uid://b7sc0ov3taw5h" path="res://Scripts/game_over.gd" id="1_ojehl"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1122289583]
+script = ExtResource("1_ojehl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=900300272]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=1232489577]
+layout_mode = 2
+text = "Restart?"
+
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]

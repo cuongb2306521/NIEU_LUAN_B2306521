@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bsf4oyg1bjt75"]
+
+[ext_resource type="Script" uid="uid://bs1fmqdm2yt85" path="res://Scripts/bag.gd" id="1_yeinl"]
+[ext_resource type="Texture2D" uid="uid://b065a3cnhdfr1" path="res://Sprite/Items/Bag.png" id="2_5bm2g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yeinl"]
+radius = 12.672981
+
+[node name="Bag" type="Area2D" unique_id=1333334345]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_yeinl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=222329421]
+scale = Vector2(30, 30)
+shape = SubResource("CircleShape2D_yeinl")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1046587739]
+offset_left = -272.0
+offset_top = -278.0
+offset_right = 240.0
+offset_bottom = 234.0
+texture = ExtResource("2_5bm2g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

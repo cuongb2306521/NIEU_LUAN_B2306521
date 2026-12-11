@@ -1,0 +1,273 @@
+[gd_scene format=4 uid="uid://qyboe8har7e"]
+
+[ext_resource type="Script" uid="uid://d3mx5wfd1duyf" path="res://Scripts/level.gd" id="1_jmrog"]
+[ext_resource type="PackedScene" uid="uid://cb4g138l6vrdv" path="res://Scenes/game_over.tscn" id="2_2j6i4"]
+[ext_resource type="Script" uid="uid://cx4dil3m86np7" path="res://Scripts/turn_queue.gd" id="3_n7nu4"]
+[ext_resource type="PackedScene" uid="uid://copf2so63b3bc" path="res://Scenes/Player.tscn" id="4_wdekk"]
+[ext_resource type="Script" uid="uid://dk3lfnl4wqwxg" path="res://Scripts/Spawner.gd" id="5_r6qu3"]
+[ext_resource type="Script" uid="uid://bbm5n20tdc8a4" path="res://Scripts/Hud.gd" id="6_6hte6"]
+[ext_resource type="Texture2D" uid="uid://doom8r43fcudk" path="res://Sprite/Player/Player_HD-sheet.png" id="7_qtouq"]
+[ext_resource type="Script" uid="uid://b2rgvbcx1bbs3" path="res://Scripts/Player_face.gd" id="8_dlm7w"]
+[ext_resource type="Texture2D" uid="uid://w7n1qcr1kdph" path="res://Sprite/Healthbar/Health_bar_under.png" id="9_qj7j8"]
+[ext_resource type="Texture2D" uid="uid://b6rgifmsj4klo" path="res://Sprite/Healthbar/Health_bar_over3.png" id="10_jc2sv"]
+[ext_resource type="Texture2D" uid="uid://dtk8tqpmtu4bm" path="res://Sprite/Player/Player_Box.png" id="11_6ac05"]
+[ext_resource type="Texture2D" uid="uid://bhirw6u3ktcyd" path="res://Sprite/Floor/House.png" id="17_1ea7a"]
+[ext_resource type="Texture2D" uid="uid://bhb6oijulx7dp" path="res://Sprite/Floor/House-sheetV2.png" id="18_40td0"]
+[ext_resource type="Texture2D" uid="uid://d3fw0vsj6a6w5" path="res://Sprite/Floor/Outdoor.png" id="19_0blin"]
+[ext_resource type="Texture2D" uid="uid://c3poranfoq6ie" path="res://Sprite/Walls/Home-sheet.png" id="20_bsp7r"]
+[ext_resource type="Texture2D" uid="uid://lf56dk5ruoqv" path="res://Sprite/Tiles/Tables.png" id="21_vyam3"]
+[ext_resource type="Texture2D" uid="uid://dh288a0wop13y" path="res://Sprite/Floor/Bed.png" id="22_e5knd"]
+[ext_resource type="PackedScene" uid="uid://c3ouoh11jksuq" path="res://Scenes/interactable.tscn" id="23_3p24k"]
+[ext_resource type="Script" uid="uid://2c7i1derrok8" path="res://Scenes/sleep_overlay.gd" id="24_2j6i4"]
+[ext_resource type="PackedScene" uid="uid://qj5u2y1ygb2e" path="res://Scenes/dialogue_controller.tscn" id="25_r6qu3"]
+[ext_resource type="Script" uid="uid://fe4xgwt80amk" path="res://Scripts/character_profile.gd" id="26_6hte6"]
+[ext_resource type="Resource" uid="uid://citxn1r34ajlb" path="res://Resource/ren_blank.tres" id="27_qtouq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksbbd"]
+atlas = ExtResource("7_qtouq")
+region = Rect2(2048, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8dsc"]
+atlas = ExtResource("7_qtouq")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0nbg"]
+atlas = ExtResource("7_qtouq")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g18iw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksbbd")
+}],
+"loop": true,
+"name": &"blink",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8dsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0nbg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d42f2"]
+texture = ExtResource("17_1ea7a")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nuasi"]
+texture = ExtResource("18_40td0")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ijtdf"]
+texture = ExtResource("19_0blin")
+texture_region_size = Vector2i(512, 512)
+1:0/0 = 0
+0:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:1/0 = 0
+6:1/0 = 0
+6:0/0 = 0
+6:2/0 = 0
+10:0/0 = 0
+7:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l4j3r"]
+tile_size = Vector2i(512, 512)
+sources/7 = SubResource("TileSetAtlasSource_ijtdf")
+sources/1 = SubResource("TileSetAtlasSource_d42f2")
+sources/2 = SubResource("TileSetAtlasSource_nuasi")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4k5rq"]
+polygon = PackedVector2Array(116.40604, 256, 116.40604, 107.216064, 256, 104.15277, 256, -256, -256, -256, -256, 256)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5jii6"]
+polygon = PackedVector2Array(147.03922, 256, 131.72263, -214.43213, 256, -214.43213, 245.06534, -256, -256, -256, -256, 256)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ijtdf"]
+polygon = PackedVector2Array(137.84921, -256, -256, -256, -256, 256, -116.406006, 256, 125.59598, 256)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c5xoi"]
+polygon = PackedVector2Array(-256, -205.24219, -256, -256, 256, -256, 256, -208.3055)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sfey3"]
+polygon = PackedVector2Array(-256, -183.79895, -256, -256, 256, -256, 256, -183.79895, 116.40604, -189.9256)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4k5rq"]
+texture = ExtResource("20_bsp7r")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_4k5rq")
+0:1/0 = 0
+0:2/0 = 0
+0:2/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ijtdf")
+0:3/0 = 0
+0:4/0 = 0
+0:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_c5xoi")
+0:5/0 = 0
+0:6/0 = 0
+0:6/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_sfey3")
+0:7/0 = 0
+0:8/0 = 0
+0:9/0 = 0
+0:10/0 = 0
+0:10/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_5jii6")
+0:11/0 = 0
+0:12/0 = 0
+0:13/0 = 0
+0:14/0 = 0
+0:15/0 = 0
+0:16/0 = 0
+0:17/0 = 0
+0:18/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nx14l"]
+texture = ExtResource("21_vyam3")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kjoi8"]
+texture = ExtResource("22_e5knd")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_5jii6"]
+tile_size = Vector2i(512, 512)
+occlusion_layer_0/light_mask = 1
+sources/1 = SubResource("TileSetAtlasSource_4k5rq")
+sources/2 = SubResource("TileSetAtlasSource_nx14l")
+sources/3 = SubResource("TileSetAtlasSource_kjoi8")
+
+[sub_resource type="Resource" id="Resource_dlm7w"]
+script = ExtResource("26_6hte6")
+metadata/_custom_type_script = "uid://fe4xgwt80amk"
+
+[node name="Home" type="Node2D" unique_id=1863026132]
+script = ExtResource("1_jmrog")
+
+[node name="GameOver" parent="." unique_id=1122289583 instance=ExtResource("2_2j6i4")]
+offset = Vector2(240, 256)
+scale = Vector2(8, 8)
+transform = Transform2D(8, 0, 0, 8, 240, 256)
+
+[node name="Turn_Order" type="Node" parent="." unique_id=1728090889]
+script = ExtResource("3_n7nu4")
+
+[node name="Player" parent="Turn_Order" unique_id=354469464 instance=ExtResource("4_wdekk")]
+position = Vector2(-256, -256)
+max_health = 20
+
+[node name="NPC" type="Node" parent="Turn_Order" unique_id=866743922]
+script = ExtResource("5_r6qu3")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=622037536]
+visible = false
+script = ExtResource("6_6hte6")
+game_over_scene = ExtResource("2_2j6i4")
+
+[node name="Portrait" type="AnimatedSprite2D" parent="Hud" unique_id=882109406]
+z_index = 9
+position = Vector2(84, 86)
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_g18iw")
+animation = &"idle"
+autoplay = "idle"
+script = ExtResource("8_dlm7w")
+
+[node name="HealthBar" type="TextureProgressBar" parent="Hud" unique_id=1142309048]
+z_index = 10
+offset_left = 175.0
+offset_top = 9.0
+offset_right = 519.0
+offset_bottom = 39.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = ExtResource("9_qj7j8")
+texture_progress = ExtResource("10_jc2sv")
+
+[node name="Frame" type="TextureRect" parent="Hud" unique_id=2092297619]
+z_index = 10
+offset_right = 3633.0
+offset_bottom = 1122.0
+scale = Vector2(0.15, 0.15)
+tooltip_text = "Despite everything, it's still you!"
+texture = ExtResource("11_6ac05")
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=843603360]
+tile_map_data = PackedByteArray("AAD7/wEAAQABAAAAAAD7/wAAAQABAAAAAAD7////AQABAAAAAAD7//7/AQABAAAAAAD7//3/AQABAAAAAAD8//3/AQABAAAAAAD8//7/AQABAAAAAAD8////AQABAAAAAAD8/wAAAQABAAAAAAD8/wEAAQABAAAAAAD9/wEAAgAAAAQAAFD9/wAAAgAAAAQAAFD9////AgAAAAIAAFD9//7/AQABAAAAAAD9//3/AQABAAAAAAD+////AgAAAAQAADD+/wAAAgAAAAMAAAD+/wEAAgAAAAMAAAD//wEAAgAAAAMAAAD//wAAAgAAAAMAAAD/////AgAAAAQAADAAAP//AgAAAAQAADAAAAAAAgAAAAMAAAAAAAEAAgAAAAMAAAABAAEAAgAAAAQAAGABAAAAAgAAAAQAAGABAP7/AQABAAAAAAABAP3/AQABAAAAAAACAP3/AQABAAAAAAACAP7/AQABAAAAAAACAP//AQABAAAAAAACAAAAAQABAAAAAAACAAEAAQABAAAAAAADAAAAAQABAAAAAAADAP//AQABAAAAAAADAP7/AQABAAAAAAADAAEAAQABAAAAAAADAP3/AQABAAAAAAD+/wIAAgAAAAQAAAD+/wMAAQABAAAAAAD//wMAAQABAAAAAAD//wIAAgAAAAQAAAAAAAIAAgAAAAQAAAAAAAMAAQABAAAAAAD9/wIAAgAAAAIAAAD8/wIAAQABAAAAAAD7/wIAAQABAAAAAAD7/wMAAQABAAAAAAD8/wMAAQABAAAAAAD9/wMAAQABAAAAAAD6/wMAAQABAAAAAAD6/wIAAQABAAAAAAD6/wEAAQABAAAAAAD6/wAAAQABAAAAAAD6////AQABAAAAAAD6//7/AQABAAAAAAD6//3/AQABAAAAAAACAAIAAQABAAAAAAACAAMAAQABAAAAAAABAAMAAQABAAAAAAABAAIAAgAAAAIAABADAAIAAQABAAAAAAADAAMAAQABAAAAAAAEAAMAAQABAAAAAAAEAAIAAQABAAAAAAAEAAEAAQABAAAAAAAEAAAAAQABAAAAAAAEAP//AQABAAAAAAAEAP7/AQABAAAAAAAEAP3/AQABAAAAAAABAP//AgAAAAIAADD+//7/AQABAAAAAAD///7/AQABAAAAAAD+//3/AQABAAAAAAAAAP7/AQABAAAAAAD///3/AQABAAAAAAAAAP3/AQABAAAAAAD7//z/AQABAAAAAAA=")
+tile_set = SubResource("TileSet_l4j3r")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=695935475]
+tile_map_data = PackedByteArray("AAD7//z/AQAAAAYAAAD6//z/AQAAAAQAAAD8//z/AQAAAAQAAAD9//z/AQAAAAQAAAD+//z/AQAAAAQAAAD///z/AQAAAAQAAAAAAPz/AQAAAAQAAAABAPz/AQAAAAQAAAACAPz/AQAAAAQAAAADAPz/AQAAAAQAAAAEAPz/AQAAAAQAAAD5//z/AQAAAAoAAAAFAPz/AQAAAAoAABD5//3/AQAAAAIAAAD5//7/AQAAAAIAAAD5////AQAAAAIAAAD5/wAAAQAAAAIAAAD5/wEAAQAAAAIAAAD5/wIAAQAAAAIAAAD5/wMAAQAAAAIAAAAFAP3/AQAAAAIAABAFAP7/AQAAAAIAABAFAP//AQAAAAIAABAFAAAAAQAAAAIAABAFAAEAAQAAAAIAABAFAAIAAQAAAAIAABAFAAMAAQAAAAIAABD6/wQAAQAAAAIAAGD7/wQAAQAAAAIAAGD8/wQAAQAAAAIAAGD9/wQAAQAAAAIAAGD+/wQAAQAAAAIAAGD//wQAAQAAAAIAAGAAAAQAAQAAAAIAAGABAAQAAQAAAAIAAGACAAQAAQAAAAIAAGADAAQAAQAAAAIAAGAEAAQAAQAAAAIAAGD5/wQAAQAAAAAAAGAFAAQAAQAAAAAAADD6////AgABAAAAAAD6/wAAAgABAAEAAAD6/wEAAgABAAIAAAD7/wAAAgACAAEAAAD6//3/AgACAAIAAAADAP3/AwAAAAAAAAAEAP3/AwABAAAAAAADAP7/AwAAAAEAAAAEAP7/AwABAAEAAAA=")
+tile_set = SubResource("TileSet_5jii6")
+
+[node name="Sleep" parent="." unique_id=180504657 instance=ExtResource("23_3p24k")]
+position = Vector2(1353, -724)
+prompt_text = "[E] Sleep until Morning"
+objective = "SLEEP"
+
+[node name="School" parent="." unique_id=1319310909 instance=ExtResource("23_3p24k")]
+position = Vector2(-2317, -1346)
+next_scene = "uid://drfmhw8jrmr1i"
+
+[node name="SleepOverlay" type="CanvasLayer" parent="." unique_id=488752345]
+script = ExtResource("24_2j6i4")
+
+[node name="FadeRect" type="ColorRect" parent="SleepOverlay" unique_id=1352967912]
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Label" type="Label" parent="SleepOverlay/FadeRect" unique_id=601735522]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueController" parent="." unique_id=1764361833 instance=ExtResource("25_r6qu3")]
+registered_characters = Array[ExtResource("26_6hte6")]([SubResource("Resource_dlm7w"), ExtResource("27_qtouq")])
+
+[node name="DayNightTint" type="CanvasModulate" parent="." unique_id=444091635]
+visible = false
+color = Color(0, 0, 0, 0)
+
+[connection signal="turn_finished" from="Turn_Order/Player" to="Turn_Order" method="_on_player_turn_finished"]
+[connection signal="turn_finished" from="Turn_Order/Player" to="Turn_Order" method="turn_heal"]
+[connection signal="interacted" from="Sleep" to="SleepOverlay" method="_on_interactable_interacted"]

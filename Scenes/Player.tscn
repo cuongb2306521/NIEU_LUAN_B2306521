@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://copf2so63b3bc"]
+
+[ext_resource type="Script" uid="uid://dpofdhrgrj7pt" path="res://Scripts/player.gd" id="1_bhhdu"]
+[ext_resource type="Texture2D" uid="uid://bueowne7q80mc" path="res://Assets/Players/Player_proto-running-Sheet.png" id="1_gntrk"]
+[ext_resource type="Texture2D" uid="uid://ch3xs54e8sj3t" path="res://Assets/Players/Player_proto-Sheet.png" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://d0c3r8poudhrx" path="res://Sprite/Player/Player_proto-Sheet.png" id="2_glx4g"]
+[ext_resource type="Script" uid="uid://gi5k7w7s4jso" path="res://Scripts/Health.gd" id="2_gntrk"]
+[ext_resource type="PackedScene" uid="uid://c3mpkxhfaoade" path="res://Scenes/projectile.tscn" id="2_o3h8g"]
+[ext_resource type="Texture2D" uid="uid://dmiwghg1wqnl4" path="res://Sprite/Player/Player_sheet.png" id="3_miouo"]
+[ext_resource type="Resource" uid="uid://cbx3cnqtqniuj" path="res://Resource/player.tres" id="3_yoq75"]
+[ext_resource type="Texture2D" uid="uid://dbccv8ut5blbm" path="res://Sprite/Effects/Shadow.png" id="9_megsn"]
+[ext_resource type="AudioStream" uid="uid://dxdus2qf5ohnn" path="res://Sprite/Sounds/Hurt.wav" id="13_miouo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3h8g"]
+atlas = ExtResource("2_glx4g")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e7my"]
+atlas = ExtResource("3_miouo")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dewec"]
+atlas = ExtResource("1_kyqiw")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ixxa"]
+atlas = ExtResource("1_kyqiw")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn08x"]
+atlas = ExtResource("1_gntrk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
+atlas = ExtResource("1_gntrk")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbq55"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3h8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e7my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3h8g")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dewec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ixxa")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn08x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dewec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52ee3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dewec")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rpqav"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D" unique_id=354469464 groups=["Player"]]
+script = ExtResource("1_bhhdu")
+projectile_scene = ExtResource("2_o3h8g")
+attack_damage = 2
+max_health = 10
+default_r_v = 4
+profile = ExtResource("3_yoq75")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942542326 groups=["Player"]]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_pbq55")
+animation = &"walk"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455404941]
+scale = Vector2(30, 30)
+shape = SubResource("CircleShape2D_rpqav")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=517511088]
+target_position = Vector2(0, 16)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2120233210]
+script = ExtResource("2_gntrk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1468211799]
+stream = ExtResource("13_miouo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=783114910]
+zoom = Vector2(0.16, 0.16)
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1731831603]
+offset_left = -219.99998
+offset_top = -247.99998
+offset_right = 292.0
+offset_bottom = 264.0
+scale = Vector2(0.9316406, 1)
+tooltip_text = "It's you!"
+texture = ExtResource("9_megsn")
+
+[connection signal="died" from="HealthComponent" to="HealthComponent" method="_on_died"]

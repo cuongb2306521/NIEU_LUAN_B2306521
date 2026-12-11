@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c3mpkxhfaoade"]
+
+[ext_resource type="Script" uid="uid://c04eetf4lwpg8" path="res://Scripts/Projectile.gd" id="1_yr2qt"]
+[ext_resource type="Texture2D" uid="uid://cyj0u12aremap" path="res://Sprite/Effects/projectile-sheet.png" id="2_tl4hk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4467"]
+atlas = ExtResource("2_tl4hk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1077"]
+atlas = ExtResource("2_tl4hk")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgh1o"]
+atlas = ExtResource("2_tl4hk")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cu5m1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4467")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1077")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgh1o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Projectile" type="Node2D" unique_id=1770449088]
+script = ExtResource("1_yr2qt")
+damage = 10
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1515694023]
+sprite_frames = SubResource("SpriteFrames_cu5m1")
+autoplay = "default"
+frame_progress = 0.20118158
